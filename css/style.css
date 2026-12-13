@@ -268,6 +268,224 @@ a:focus-visible {
   }
 }
 
+/* =========================================================
+   INNER PAGES (Audio, Image, Video, 3D, Team)
+   ========================================================= */
+
+.inner::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #000 url("../assets/images/bgdots.png") no-repeat center / cover;
+}
+
+.inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Top bar: current page on the left, link home on the right */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px clamp(var(--gutter), 5vw, 80px) 0;
+}
+
+.page-label,
+.home-link {
+  display: inline-block;
+  padding: 8px 22px;
+  font-family: var(--font-button);
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: polygon(0 6%, 4% 0, 97% 4%, 100% 0, 100% 94%, 96% 100%, 3% 96%, 0 100%);
+}
+
+.page-label {
+  background: rgba(70, 70, 70, 0.85);
+  color: #d6d6d6;
+}
+
+.home-link {
+  background: #efefef;
+  color: #000000;
+  transition: transform var(--time) var(--ease),
+              background-color var(--time) var(--ease),
+              color var(--time) var(--ease);
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+  background: var(--color-accent);
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+.page-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px clamp(var(--gutter), 5vw, 80px) 64px;
+}
+
+.page-title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-button);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  animation: reveal-up 0.6s var(--ease) both;
+}
+
+.page-hint {
+  margin: 8px 0 40px;
+  text-align: center;
+  color: #d0d0d0;
+  animation: reveal-up 0.6s var(--ease) 0.1s both;
+}
+
+.empty-message {
+  max-width: 520px;
+  margin: 40px auto 0;
+  padding: 20px 24px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.8);
+  border-left: 4px solid var(--color-accent);
+}
+
+/* ---------- Audio track cards ---------- */
+
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 24px;
+  align-items: start;
+}
+
+.track-card {
+  animation: reveal-up 0.6s var(--ease) both;
+  animation-delay: calc(0.2s + var(--i, 0) * 0.06s);
+}
+
+.track-btn {
+  display: block;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 36px 12px 20px;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(90deg, #cf0000 0%, #ff1a1a 70%);
+  color: #000000;
+  font-family: var(--font-button);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  line-height: 1.2;
+  text-align: center;
+  clip-path: polygon(
+    0 4%, 2% 0, 90% 0, 93% 6%, 95% 2%, 97% 14%, 99% 8%, 100% 26%, 98% 38%,
+    100% 54%, 97% 68%, 100% 82%, 96% 94%, 93% 100%, 2% 100%, 0 96%
+  );
+  transition: transform var(--time) var(--ease),
+              filter var(--time) var(--ease);
+}
+
+.track-btn:hover,
+.track-btn:focus-visible {
+  transform: translateY(-4px);
+  filter: brightness(1.15);
+}
+
+.track-btn:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.is-open > .track-btn {
+  filter: brightness(1.15);
+}
+
+/* Panel with the player and the description, opens under the plaque */
+.track-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s var(--ease), visibility 0.3s;
+}
+
+.is-open > .track-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.track-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.track-panel-inner audio {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.track-details {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.85);
+  border-left: 4px solid var(--color-accent);
+  font-size: 0.95rem;
+}
+
+.track-details dt {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.track-details dt:first-child {
+  margin-top: 0;
+}
+
+.track-details dd {
+  margin: 2px 0 0;
+}
+
+@media (max-width: 900px) {
+  .track-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-header {
+    padding-top: 16px;
+  }
+
+  .page-label,
+  .home-link {
+    padding: 6px 16px;
+  }
+
+  .track-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .track-btn:hover,
+  .track-btn:focus-visible {
+    transform: none;
+  }
+}
+
 /* ---------- Respect "reduce motion" setting ---------- */
 
 @media (prefers-reduced-motion: reduce) {
