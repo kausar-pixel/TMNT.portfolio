@@ -1040,3 +1040,6 @@ a.gallery-tile:focus-visible {
     transform: none;
   }
 }
+.inner--audio-track::before {
+  background: #000 url("../assets/images/audiobg.png") no-repeat center / cover;
+}
