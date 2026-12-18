@@ -9,30 +9,18 @@
 //
 // Do not use double quotes inside the text. Use single quotes instead.
 // A field left as "" shows the text "Text will be added soon." on the page.
+//
+// Block to copy (remove the // at the start of each line):
+//
+// {
+//   file: "assets/video/video-01.mp4",
+//   title: "Title of the work",
+//   author: "Student name and responsibilities",
+//   tools: "Software and main techniques used",
+//   concept: "What the video communicates or demonstrates.",
+//   work: "What exactly was edited, created or improved."
+// },
 
 var VIDEO_WORKS = [
-  {
-    file: "assets/video/video-01.mp4",
-    title: "Video 01",            // TODO: write the real title
-    author: "",
-    tools: "",
-    concept: "",
-    work: ""
-  },
-  {
-    file: "assets/video/video-02.mp4",
-    title: "Video 02",            // TODO: write the real title
-    author: "",
-    tools: "",
-    concept: "",
-    work: ""
-  },
-  {
-    file: "assets/video/video-03.mp4",
-    title: "Video 03",            // TODO: write the real title
-    author: "",
-    tools: "",
-    concept: "",
-    work: ""
-  }
+
 ];
