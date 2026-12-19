@@ -1145,6 +1145,180 @@ a.gallery-tile:focus-visible {
   }
 }
 
+/* ---------- About page (team.html) ---------- */
+
+/* same background as the home page: black with the smoke cloud */
+.inner--team::before {
+  background: url("../assets/images/smoke.png") no-repeat right center;
+  background-size: min(1300px, 115vw) auto;
+  opacity: 0.9;
+}
+
+.team-main {
+  max-width: 1100px;
+  display: grid;
+  gap: 28px;
+}
+
+.team-hero {
+  text-align: center;
+}
+
+.team-sub {
+  margin: 8px 0 0;
+  font-family: var(--font-button);
+  font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e6e6e6;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  animation: reveal-up 0.6s var(--ease) 0.1s both;
+}
+
+.team-panel {
+  padding: 20px 26px 24px;
+  background: rgba(0, 0, 0, 0.8);
+  border-left: 4px solid var(--color-accent);
+  animation: reveal-up 0.6s var(--ease) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 0.08s);
+}
+
+.team-panel h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-button);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.team-panel p {
+  margin: 0;
+  max-width: 75ch;
+  font-size: 1.05rem;
+}
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.member {
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.07);
+  border-top: 3px solid var(--color-accent);
+}
+
+.member h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-button);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.member ul {
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.member li {
+  margin-top: 4px;
+}
+
+.plain-list {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.plain-list li {
+  margin-top: 6px;
+  max-width: 75ch;
+}
+
+.contrib-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.contrib-table th,
+.contrib-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  overflow-wrap: anywhere;
+}
+
+.contrib-table th {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+@media (max-width: 900px) {
+  .member-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* small screens: every table row becomes a card */
+@media (max-width: 760px) {
+  .contrib-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .contrib-table,
+  .contrib-table tbody,
+  .contrib-table tr,
+  .contrib-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .contrib-table tr {
+    margin-bottom: 14px;
+    padding: 6px 0;
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 4px solid var(--color-accent);
+  }
+
+  .contrib-table td {
+    border-bottom: 0;
+    padding: 6px 14px;
+  }
+
+  .contrib-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+}
+
+@media (max-width: 640px) {
+  .inner--team::before {
+    background-position: 30% center;
+    background-size: 160vw auto;
+    opacity: 0.6;
+  }
+
+  .team-panel {
+    padding: 16px 16px 20px;
+  }
+}
+
 /* ---------- Respect "reduce motion" setting ---------- */
 
 @media (prefers-reduced-motion: reduce) {
