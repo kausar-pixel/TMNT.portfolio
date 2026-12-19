@@ -1319,6 +1319,58 @@ a.gallery-tile:focus-visible {
   }
 }
 
+/* ---------- Layout fix for the pages of one work (image, video, model) ---------- */
+
+/* wider content, so the texts get more room */
+.page-main {
+  max-width: 1440px;
+}
+
+.track-info {
+  min-width: 0;
+}
+
+/* long words may wrap, but a word is never cut in the middle of a short title */
+.item-title {
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 901px) {
+  /* two columns: picture / player on the left, texts on the right.
+     The arrows are small and stand at the right edge of the content. */
+  .item-page {
+    position: relative;
+    padding-right: 68px;
+    grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
+    grid-template-areas:
+      "photo info"
+      "desc  desc";
+  }
+
+  .item-page--video {
+    grid-template-columns: minmax(300px, 600px) minmax(0, 1fr);
+  }
+
+  .item-page--model {
+    grid-template-columns: minmax(300px, 540px) minmax(0, 1fr);
+  }
+
+  .item-arrows {
+    grid-area: auto;
+    position: absolute;
+    top: 24px;
+    right: 0;
+    flex-direction: column;
+    align-self: auto;
+    gap: 10px;
+  }
+
+  .arrow-btn {
+    width: 52px;
+    height: clamp(100px, 11vw, 140px);
+  }
+}
+
 /* ---------- Respect "reduce motion" setting ---------- */
 
 @media (prefers-reduced-motion: reduce) {
