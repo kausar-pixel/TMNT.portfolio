@@ -14,6 +14,8 @@
   var btnPrev = document.getElementById("btn-prev");
   var btnNext = document.getElementById("btn-next");
   var arrows = document.getElementById("item-arrows");
+  var status = document.getElementById("video-status");
+  var HINT = "Use the player buttons to play, pause or watch in full screen.";
 
   var params = new URLSearchParams(window.location.search);
   var current = parseInt(params.get("video"), 10) - 1;
@@ -76,6 +78,7 @@
     document.title = "TMNT Portfolio | " + work.title;
     document.getElementById("item-title").textContent = work.title;
 
+    status.textContent = HINT;
     video.pause();
     video.src = work.file + "#t=0.1";
     video.setAttribute("aria-label", "Video: " + work.title);
@@ -95,6 +98,11 @@
   function step(direction) {
     showVideo((current + direction + works.length) % works.length);
   }
+
+  video.addEventListener("error", function () {
+    status.textContent =
+      "This video file could not be loaded. Check the file name and that it is an MP4 (H.264).";
+  });
 
   btnPrev.addEventListener("click", function () {
     step(-1);
