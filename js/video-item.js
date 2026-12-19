@@ -1,28 +1,46 @@
-// TMNT Portfolio - page of one video.
-// The video is chosen by the address: video-item.html?video=1
-// The texts come from js/video-data.js.
-// The player is the browser player: play, pause, volume, full screen.
+// TMNT Portfolio - page of one 3D model.
+// The model is chosen by the address: model-item.html?model=1
+// The texts come from js/model-data.js.
+// The viewer is <model-viewer>: drag to rotate, scroll or pinch to zoom.
 
 (function () {
   "use strict";
 
-  var works = window.VIDEO_WORKS || [];
+  var works = window.MODEL_WORKS || [];
 
   var page = document.getElementById("item-page");
   var notFound = document.getElementById("not-found");
-  var video = document.getElementById("video");
+  var frame = document.getElementById("model-frame");
+  var status = document.getElementById("model-status");
   var btnPrev = document.getElementById("btn-prev");
   var btnNext = document.getElementById("btn-next");
   var arrows = document.getElementById("item-arrows");
 
+  var HINT = "Drag to rotate. Scroll or pinch to zoom.";
+  var BACKUP_LIBRARY =
+    "https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js";
+
   var params = new URLSearchParams(window.location.search);
-  var current = parseInt(params.get("video"), 10) - 1;
+  var current = parseInt(params.get("model"), 10) - 1;
 
   if (isNaN(current) || current < 0 || current >= works.length) {
     page.hidden = true;
     notFound.hidden = false;
     return;
   }
+
+  var viewer = document.createElement("model-viewer");
+  viewer.setAttribute("camera-controls", "");
+  viewer.setAttribute("touch-action", "pan-y");
+  viewer.setAttribute("shadow-intensity", "1");
+  viewer.setAttribute("environment-image", "neutral");
+  viewer.setAttribute("exposure", "1");
+  viewer.setAttribute("interaction-prompt", "auto");
+  frame.appendChild(viewer);
+
+  viewer.addEventListener("error", function () {
+    status.textContent = "The 3D model could not be loaded.";
+  });
 
   function setText(id, text) {
     var el = document.getElementById(id);
@@ -35,17 +53,21 @@
     }
   }
 
-  function showVideo(index) {
+  function showModel(index) {
     var work = works[index];
     current = index;
 
     document.title = "TMNT Portfolio | " + work.title;
     document.getElementById("item-title").textContent = work.title;
 
-    video.pause();
-    video.src = work.file + "#t=0.1";
-    video.setAttribute("aria-label", "Video: " + work.title);
-    video.load();
+    status.textContent = HINT;
+    viewer.setAttribute("alt", work.alt || work.title);
+    if (work.preview) {
+      viewer.setAttribute("poster", work.preview);
+    } else {
+      viewer.removeAttribute("poster");
+    }
+    viewer.setAttribute("src", work.file);
 
     setText("info-author", work.author);
     setText("info-tools", work.tools);
@@ -53,12 +75,12 @@
     setText("info-work", work.work);
 
     if (window.history && window.history.replaceState) {
-      window.history.replaceState(window.history.state, "", "?video=" + (index + 1));
+      window.history.replaceState(window.history.state, "", "?model=" + (index + 1));
     }
   }
 
   function step(direction) {
-    showVideo((current + direction + works.length) % works.length);
+    showModel((current + direction + works.length) % works.length);
   }
 
   btnPrev.addEventListener("click", function () {
@@ -73,5 +95,21 @@
     arrows.hidden = true;
   }
 
-  showVideo(current);
+  // If the library file in the project is missing, load it from the internet.
+  function checkLibrary() {
+    if (!window.customElements.get("model-viewer")) {
+      var script = document.createElement("script");
+      script.type = "module";
+      script.src = BACKUP_LIBRARY;
+      document.head.appendChild(script);
+    }
+  }
+
+  if (document.readyState === "complete") {
+    checkLibrary();
+  } else {
+    window.addEventListener("load", checkLibrary);
+  }
+
+  showModel(current);
 })();
