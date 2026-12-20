@@ -21,5 +21,22 @@
 // },
 
 var IMAGE_WORKS = [
-
+  {
+    file: "assets/images/image-01.png",
+    title: "The plant on the street",
+    alt: "Street with an added plant",
+    author: "Rakhmetova Milana: color correction, image editing, effects",
+    tools: "Adobe Photoshop 2024: selection, color correction curves, noise, cropping, shadows, and built-in effects.",
+    concept: "Image of the street with an added plant that demonstrates creative image editing.",
+    work: "A new object was added, along with color correction and effects."
+  },
+  {
+    file: "assets/images/image-02.png",
+    title: "Contrast poster",
+    alt: "Digital character poster",
+    author: "Rakhmetova Milana: digital art, color correction, noise effect",
+    tools: "IbisPaintX: drawing tools, pencils, erasers, cropping, color correction, and geometric tools.",
+    concept: "Character poster created by experimenting with digital drawing and image editing.",
+    work: "A digital drawing was created and enhanced using image editing tools."
+  }
 ];
