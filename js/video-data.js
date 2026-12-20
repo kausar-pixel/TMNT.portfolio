@@ -58,5 +58,41 @@ var VIDEO_WORKS = [
     concept: "A short video that shows how a green screen background is replaced with a new one.",
     work: "I took green screen footage from Pixabay, removed the green background and added my own background behind the subject, following a video tutorial.",
     credits: "Green screen materials from Pixabay: https://pixabay.com. Made following a video tutorial: https://youtu.be/-UFG_jU3bXA."
+  },
+  {
+    file: "assets/video/video-06.mp4",
+    title: "Color Correction 1",
+    author: "Eszhan Kausar: colour correction and editing",
+    tools: "Adobe Premiere Pro: Lumetri Color (Basic Correction, Creative, Curves, Color Wheels, HSL Secondary, Vignette).",
+    concept: "A short video that shows how colour correction changes the look and mood of footage.",
+    work: "I colour corrected the clips in Premiere Pro using the Lumetri Color panel. I used all its main tools, including curves and colour wheels, to give the footage a clean and consistent look.",
+    credits: "Video clips from Pixabay: https://pixabay.com."
+  },
+  {
+    file: "assets/video/video-07.mp4",
+    title: "Color Correction 2",
+    author: "Eszhan Kausar: colour correction and editing",
+    tools: "Adobe Premiere Pro: Lumetri Color (Basic Correction, Creative, Curves, Color Wheels, HSL Secondary, Vignette).",
+    concept: "A second colour correction study that applies the same tools to different footage to create a different look.",
+    work: "I colour corrected a different set of clips in Premiere Pro with the Lumetri Color panel, using curves, colour wheels and the other tools, to get a different mood from the first video.",
+    credits: "Video clips from Pixabay: https://pixabay.com."
+  },
+  {
+    file: "assets/video/video-08.mp4",
+    title: "Little Animation",
+    author: "Eszhan Kausar: animation and editing",
+    tools: "CapCut: layers, masking, keyframe animation.",
+    concept: "A short animation made from a photo, where parts of the picture start to move.",
+    work: "I used layers and masks to separate parts of the photo and animated them with keyframes, following a tutorial.",
+    credits: "Photo from Pinterest. Made following a tutorial by stevenwommack."
+  },
+  {
+    file: "assets/video/video-09.mp4",
+    title: "Photo Recap",
+    author: "Eszhan Kausar: editing, animation and sound",
+    tools: "CapCut: keyframes, overlays, video effects, adding sound to the video.",
+    concept: "A short photo recap video that combines photos, effects and sound.",
+    work: "I put the photos together in CapCut, animated them with keyframes, added overlays and video effects, and added sound to the video, following a tutorial.",
+    credits: "Made following a tutorial by stevenwommack."
   }
 ];
