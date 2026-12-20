@@ -1386,3 +1386,25 @@ a.gallery-tile:focus-visible {
     transform: none;
   }
 }
+
+/* =========================================================
+   OPTIONAL VISUAL POLISH — local experiment (December 2026)
+   The block below only changes presentation. Keep the original
+   styles, HTML, JS and project assets above/elsewhere intact.
+   Remove this entire block to return to the team's original design.
+   ========================================================= */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/ibm-plex-sans-regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/ibm-plex-sans-bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
