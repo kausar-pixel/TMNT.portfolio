@@ -1408,3 +1408,46 @@ a.gallery-tile:focus-visible {
   font-weight: 700;
   font-display: swap;
 }
+
+:root {
+  --font-text: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --ease: cubic-bezier(.22,.72,.25,1);
+  --time: .32s;
+  --polish-edge: rgba(240,45,45,.75);
+  --polish-shadow: 0 12px 32px rgba(0,0,0,.54);
+}
+
+body {
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font-family: inherit; }
+:where(a, button):focus-visible {
+  outline: 3px solid #ff6363;
+  outline-offset: 5px;
+}
+
+/* HOME — keep the original split title, logo, smoke and five buttons. */
+.home {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 34% 49%, #272426 0%, #100f10 37%, #000 76%);
+}
+.home::before {
+  opacity: .84;
+  background-size: max(1100px, 83vw) auto;
+  filter: contrast(1.12);
+}
+.home::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 33% 46%, rgba(255,228,223,.09), transparent 42%),
+    radial-gradient(ellipse at 33% 50%, rgba(255,35,35,.13), transparent 35%),
+    linear-gradient(180deg, rgba(0,0,0,.52), transparent 28%, transparent 65%, rgba(0,0,0,.82)),
+    linear-gradient(90deg, rgba(0,0,0,.50), transparent 58%, rgba(0,0,0,.22));
+}
