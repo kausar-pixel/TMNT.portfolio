@@ -1638,3 +1638,159 @@ button, input { font-family: inherit; }
   padding: 3px 16px;
   background: linear-gradient(90deg, transparent, rgba(0,0,0,.53) 18% 82%, transparent);
 }
+/* Gallery retains its original staggered collage and navigation.
+   Use natural shape in image gallery, without cropping or hard bars.
+   Videos and models retain their existing cover-style previews. */
+.gallery-tile {
+  border-radius: 3px;
+  box-shadow: 0 9px 22px rgba(0,0,0,.7);
+  transition: transform .38s var(--ease), box-shadow .38s var(--ease);
+}
+.gallery-tile img, .gallery-tile video {
+  transition: filter .4s var(--ease);
+}
+a.gallery-tile:hover, a.gallery-tile:focus-visible {
+  box-shadow: 0 0 0 2px var(--polish-edge), 0 12px 34px rgba(0,0,0,.82);
+}
+a.gallery-tile:hover img, a.gallery-tile:focus-visible img,
+a.gallery-tile:hover video, a.gallery-tile:focus-visible video {
+  filter: brightness(1.07);
+}
+
+/* Only the image gallery uses uncropped artwork thumbnails. */
+a.gallery-tile[href^="image-item.html"] {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+a.gallery-tile[href^="image-item.html"] img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.73);
+  transition: filter .35s var(--ease), box-shadow .35s var(--ease);
+}
+a.gallery-tile[href^="image-item.html"]:hover,
+a.gallery-tile[href^="image-item.html"]:focus-visible {
+  box-shadow: none;
+}
+a.gallery-tile[href^="image-item.html"]:hover img,
+a.gallery-tile[href^="image-item.html"]:focus-visible img {
+  box-shadow: 0 0 0 2px var(--polish-edge), 0 12px 30px rgba(0,0,0,.72);
+}
+
+/* Detail picture: no fixed black square, no squashing, no crop.
+   The image casts the shadow, not an empty bounding rectangle. */
+.photo-frame {
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+  isolation: isolate;
+}
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px -14px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(231,229,224,.24), rgba(234,234,234,.11) 50%, transparent 72%);
+}
+.photo-frame img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(60vh, 590px);
+  object-fit: contain;
+  box-shadow: none;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,.72)) drop-shadow(0 0 14px rgba(255,255,255,.13));
+}
+.photo-frame:hover, .photo-frame:focus-visible {
+  transform: scale(1.018);
+  box-shadow: none;
+}
+}
+.photo-hint {
+  text-align: center;
+  font-size: .92rem;
+  margin-top: 14px;
+}
+
+/* Description and player details: tapered dark layers and thin red edge. */
+.info-block, .track-description, .team-panel {
+  background:
+    linear-gradient(112deg, rgba(15,15,15,.93), rgba(6,6,6,.77) 58%, rgba(0,0,0,.48)),
+    linear-gradient(90deg, rgba(255,42,42,.17), transparent 24%);
+  box-shadow: var(--polish-shadow), inset 0 1px rgba(255,255,255,.075);
+  border-left-color: #f03e41;
+}
+.info-block h2, .track-description h2, .team-panel h2 {
+  color: #ff4348;
+  text-shadow: 0 2px 3px rgba(0,0,0,.6), 0 0 16px rgba(255,34,34,.11);
+}
+.info-block p, .track-description p, .team-panel p {
+  line-height: 1.67;
+  letter-spacing: .012em;
+  font-size: 1.06rem;
+  color: #f1eeee;
+}
+.info-block p.is-empty, .track-description p.is-empty { color: #b0aaaa; }
+.track-description h3 {
+  letter-spacing: .10em;
+  font-weight: 700;
+  font-size: .86rem;
+  color: #e1dcdc;
+}
+.arrow-btn {
+  background:
+    linear-gradient(115deg, rgba(255,255,255,.17), transparent 36%, rgba(0,0,0,.22) 94%),
+    linear-gradient(180deg, #ff4348, #d01922);
+  clip-path: polygon(0 3%, 95% 0, 100% 98%, 5% 100%, 0 96%);
+  box-shadow: inset 0 1px rgba(255,255,255,.32);
+}
+.item-arrows { filter: drop-shadow(0 6px 9px rgba(0,0,0,.55)); }
+.arrow-btn:focus-visible { box-shadow: inset 0 0 0 4px #fff; }
+.video-frame, .model-frame {
+  box-shadow: 0 8px 25px rgba(0,0,0,.7), 0 0 36px rgba(228,229,240,.17);
+}
+.track-btn {
+  background:
+    linear-gradient(115deg, rgba(255,255,255,.16), transparent 35%, rgba(0,0,0,.18)),
+    linear-gradient(90deg, #be0e19, #f03739 65%, #d42127);
+}
+.track-card, .player-card { filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+/* Preserve keyboard and touch usability. */
+@media (max-width: 640px) {
+  .home::before { background-size: 160vw auto; opacity: .68; }
+  .home-stage { padding-top: 30px; }
+  .home-intro::before { inset: -12% -5% 0; }
+  .home-link, .page-label { padding-inline: 13px; }
+  .page-header { gap: 8px; }
+  .header-links { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .page-hint { font-size: .94rem; padding-inline: 6px; }
+  .photo-frame img { max-height: min(64vh, 520px); }
+  .home-nav .nav-btn:hover, .home-nav .nav-btn:focus-visible { transform: none; }
+  .info-block, .track-description { padding: 16px 18px; }
+}
+@media (max-width: 380px) {
+  .page-label, .home-link { font-size: 1.25rem; padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-nav .nav-btn::after { display: none; }
+  .photo-frame:hover, .photo-frame:focus-visible,
+  .arrow-btn:hover, .arrow-btn:focus-visible,
+  .home-link:hover, .home-link:focus-visible,
+  a.gallery-tile:hover, a.gallery-tile:focus-visible {
+    transform: none;
+  }
+}
