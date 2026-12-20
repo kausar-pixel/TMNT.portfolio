@@ -34,7 +34,7 @@ var IMAGE_WORKS = [
    title: "Contrast poster",
    author: "Rakhmetova Milana: didgital art, color correction, noise effect",
    tools: "IbisPaintX: drawing tools, pencils, erasers, cropping, color corrections, geometric tools",
-   concept: "Character poster done by experimenting with didgital drawing and image editing".
+   concept: "Character poster done by experimenting with didgital drawing and image editing",
    work: "Was drawn a didgital drawing and corrected by image editing tools."
  }
 ];
