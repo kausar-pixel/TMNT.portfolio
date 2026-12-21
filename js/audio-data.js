@@ -23,9 +23,17 @@ var AUDIO_TRACKS = [
 {
  file: "assets/audio/audio-04.mp3",
  title: "Ow my 1st melody :(",
- author: "Rakhmetova Milana: ",
+ author: "Rakhmetova Milana: audio editing, creating melody by sound samples",
  tools: "BandLab: different samples, effects, cutting, trimming, loops",
  concept: "The melody demonstrates different instruments and sounds, drums, piano, bass, the sound fades out as instruments are removed one by one",
  work: "The sound samples of different instruments were added separately to create melody by cutting, editing and adding effects"
+ },
+ {
+ file: "assets/audio/audio-05.mp3",
+ title: "Supah silly meow :p",
+ author: "Rakhmetova Milana: audio editing, creating melody by sound samples",
+ tools: "BandLab, audacity: used different samples, effects on them, cutting, trimming, loops, virtual instruments",
+ concept: "The silly abstract melody with even sillier cat motives",
+ work: "Made some sounds by virtual musical instruments and used sound samples separately to create melody by cutting, editing and adding effects"
  }
 ];
