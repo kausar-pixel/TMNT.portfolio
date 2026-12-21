@@ -20,5 +20,12 @@
 // },
 
 var AUDIO_TRACKS = [
-
+{
+ file: "assets/audio/audio-04.mp3",
+ title: "Ow my 1st melody :(",
+ author: "Rakhmetova Milana: ",
+ tools: "BandLab: different samples, effects, cutting, trimming, loops",
+ concept: "The melody demonstrates different instruments and sounds, drums, piano, bass, the sound fades out as instruments are removed one by one",
+ work: "The sound samples of different instruments were added separately to create melody by cutting, editing and adding effects"
+ }
 ];
