@@ -68,5 +68,29 @@ var AUDIO_TRACKS = [
  tools: "BandLab, audacity: sound effects, echo",
  concept: "The Beatles song but in the low quality, lo-fi phone call sound effects ",
  work: "Applied some effects to the audio"
- }
+ },
+{
+  file: "assets/audio/audio-07.mp3",
+  title: "Cinematic Piano & Strings",
+  author: "Uldakhan Tomiris: selection, editing, export",
+  tools: "Audacity 4.3: audio capture, trimming, normalization, MP3 export",
+  concept: "Creates a dramatic, emotional atmosphere for 3D showcases and video transitions.",
+  work: "Imported the audio track, checked sound balance, edited in Audacity 4.3 and exported to MP3."
+},
+{
+  file: "assets/audio/audio-08.mp3",
+  title: "Gentle Piano Arpeggio",
+  author: "Uldakhan Tomiris: selection, editing, export",
+  tools: "Audacity 4.3: audio capture, trimming, normalization, MP3 export",
+  concept: "Provides a calm, repeating instrumental backdrop suitable for presentations and study pages.",
+  work: "Loaded the source recording, trimmed extra pauses in Audacity 4.3, exported to MP3 and linked the file path."
+},
+{
+  file: "assets/audio/audio-09.mp3",
+  title: "Dreamy Bell & Piano Loop",
+  author: "Uldakhan Tomiris: selection, editing, export",
+  tools: "Audacity 4.3: audio capture, trimming, normalization, MP3 export",
+  concept: "Adds a soft, reflective mood that fits interactive demos and portfolio galleries.",
+  work: "Extracted the audio track, normalized volume in Audacity 4.3, converted to MP3 and filled in the metadata."
+}
 ];
