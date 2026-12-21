@@ -35,5 +35,13 @@ var AUDIO_TRACKS = [
  tools: "BandLab, audacity: used different samples, effects on them, cutting, trimming, loops, virtual instruments",
  concept: "The silly abstract melody with even sillier cat motives",
  work: "Made some sounds by virtual musical instruments and used sound samples separately to create melody by cutting, editing and adding effects"
+ },
+  {
+ file: "assets/audio/audio-06.mp3",
+ title: "Here Comes The Sun - The Beatles (low quality effect)",
+ author: "Rakhmetova Milana: audio editing, effects",
+ tools: "BandLab, audacity: sound effects, echo",
+ concept: "The Beatles song but in the low quality, lo-fi phone call sound effects ",
+ work: "Applied some effects to the audio"
  }
 ];
