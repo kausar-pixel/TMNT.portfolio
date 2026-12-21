@@ -20,7 +20,32 @@
 // },
 
 var AUDIO_TRACKS = [
+   {
+    file: "assets/audio/audio-01.mp3",
+    title: "Smooth Fade In & Fade Out",
+    author: "Eszhan Kausar",
+    tools: "Trim Audio, Fade In, Fade Out",
+    concept: "Smooth beginning and ending of an audio track.",
+    work: "Trimmed the audio and applied a gradual volume increase at the beginning and a gradual volume decrease at the end."
+  },
+  {
+    file: "assets/audio/audio-02.mp3",
+    title: "Gorillaz Music Remix",
+    author: "Eszhan Kausar",
+    tools: "Import Audio, Multiple Tracks, Audio Arrangement, Volume Adjustment",
+    concept: "Combining two music tracks into one remix.",
+    work: "Imported two audio tracks into Audacity, arranged them on separate tracks and combined different parts of both songs to create a simple music remix."
+  },
+  {
+    file: "assets/audio/audio-03.mp3",
+    title: "Rain & Thunder Sound Mix",
+    author: "Eszhan Kausar",
+    tools: "Import Audio, Amplify, Fade In, Fade Out, Reverb, Mix and Render",
+    concept: "Creating a natural thunderstorm atmosphere by combining rain and thunder sounds.",
+    work: "Imported and combined rain and thunder audio tracks, adjusted their volume levels and applied audio effects to create a smooth and atmospheric sound mix."
+  },
 {
+ 
  file: "assets/audio/audio-04.mp3",
  title: "Ow my 1st melody :(",
  author: "Rakhmetova Milana: audio editing, creating melody by sound samples",
