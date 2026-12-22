@@ -1,44 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TMNT Portfolio | Home</title>
-  <meta name="description" content="Multimedia portfolio of team TMNT: image, video, audio and 3D work.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Rubik+Dirt&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Multimedia portfolio of team TMNT: audio, image editing, video and 3D graphics.">
+<title>TMNT Portfolio | Home</title>
+<link rel="stylesheet" href="home-concepts/base.css">
+<link rel="stylesheet" href="home-concepts/cinematic.css">
 </head>
-<body class="home">
-
-  <header class="home-header">
-    <h1 class="site-title">PORTFOLIO</h1>
+<body>
+<main class="stage">
+  <div class="halftone" aria-hidden="true"></div>
+  <header class="topbar">
+    <p class="eyebrow">TMNT / Multimedia Sciences</p>
+    <p class="eyebrow">MMS102 · Final project</p>
   </header>
-
-  <main class="home-stage">
-
-    <section class="home-intro" aria-label="About the portfolio">
-      <img class="home-logo" src="assets/images/tmnt-logo.png" alt="TMNT graffiti logo in red and white">
-      <p class="home-text">
-        Multimedia portfolio of team TMNT: image editing, video, audio and 3D graphics.
-        MMS102 final project by E. Kausar, U. Tomiris and R. Milana.
-      </p>
-    </section>
-
-    <nav class="home-nav" aria-label="Main navigation">
-      <ul>
-        <li style="--i:0"><a class="nav-btn" href="audio.html">Audio</a></li>
-        <li style="--i:1"><a class="nav-btn" href="image.html">Image</a></li>
-        <li style="--i:2"><a class="nav-btn" href="video.html">Video</a></li>
-        <li style="--i:3"><a class="nav-btn" href="3d.html">Model</a></li>
-        <li style="--i:4"><a class="nav-btn" href="team.html">About</a></li>
-      </ul>
-    </nav>
-
-  </main>
-
-  <script src="js/main.js"></script>
+  <section class="hero">
+    <div class="headline">
+      <h1><span>PORT</span>    FOLIO</h1>
+      <p class="hero-copy">Multimedia portfolio of team TMNT: </p> image editing, video, audio and 3D graphics. </p> MMS102 final project by E. Kausar, U. Tomiris and R. Milana.</p>
+    </div>
+  <div class="hero-visual"> <img class="hero-logo" src="home-concepts/assets/logo.png" alt="TMNT"> </div>
+  </section>
+  <nav class="menu-strip" aria-label="Main navigation">
+    <a class="route" href="audio.html">Audio <span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="route" href="image.html">Image <span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="route" href="video.html">Video <span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="route" href="3d.html">Model <span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="route" href="team.html">About <span class="arrow" aria-hidden="true">↗</span></a>
+  </nav>
+  <footer class="stage-footer">
+    <p class="eyebrow">Team TMNT</p>
+    <p class="teamline">E. Kausar &nbsp; / &nbsp; U. Tomiris &nbsp; / &nbsp; R. Milana</p>
+  </footer>
+</main>
+<script src="home-concepts/preview-links.js"></script>
 </body>
 </html>
